@@ -34,6 +34,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function ProductPage(props: Props) {
   const p = await getProduct(props);
   const spray = p.kind === 'train' || p.kind === 'deter';
+  const illustration = spray
+    ? (p.pet === 'cat' ? 'cat-tray' : 'dog-pad')
+    : (p.pet === 'cat' ? 'cat-towel' : 'dog-bath');
+  const toilet = p.pet === 'cat' ? 'Лоток' : 'Пелёнка или лоток';
   const detailsTitle = p.formula?.title ?? 'Состав';
   const related = products.filter(other => other.pet === p.pet && other.sku !== p.sku);
   return <div className={styles.page} data-kind={p.kind}>
@@ -49,13 +53,20 @@ export default async function ProductPage(props: Props) {
             <p className={styles.pet}><Paw/>{audience[p.pet]}</p>
             <h1 id="title">{p.name}<span className="sr-only"> {audience[p.pet].toLowerCase()}</span></h1>
             <p className={styles.intro}>{p.intro}</p>
-            <a className="button button-dark" href="#how">Как применять</a>
+            <nav aria-label="На странице средства" className={styles.shortcuts}>
+              <a className="button button-dark" href="#how">Как применять</a>
+              <a href="#questions">Вопросы</a><a href="#details">Состав</a>
+            </nav>
           </div>
           <div className={styles.stage} aria-hidden="true"><div className={styles.halo}/><Image className={styles.character} src={productImage(p)} width={600} height={600} alt="" priority/></div>
         </div>
       </section>
       <div className={`container ${styles.guide}`}>
         <section id="how" className={styles.how}><h2>Как применять</h2>
+          {spray && <div className={styles.target}>
+            <span>Куда нанести</span>
+            <strong>{p.kind === 'train' ? toilet : 'Очищенное место метки'}</strong>
+          </div>}
           <ol>{instructions(p).map(step => <li key={step}>{step}</li>)}</ol>
           <div className={styles.caution}><strong>Обратите внимание</strong><p>{spray
             ? 'Не распыляйте средство на питомца. Избегайте попадания в глаза. При первом использовании учитывайте возможную индивидуальную чувствительность к компонентам.'
@@ -64,10 +75,23 @@ export default async function ProductPage(props: Props) {
             {spray && <p>Если питомец промахнулся, спокойно уберите за ним. Наказание может его напугать.</p>}
           </div>
         </section>
-        <aside className={styles.note}><Paw/><h2>{p.tip.title}</h2><p>{p.tip.text}</p></aside>
+        <aside className={styles.note}>
+          <Image src={`/visuals/guides/${illustration}.webp`} width={640} height={426} alt="" className={styles.scene}/>
+          <div className={styles.noteCopy}><h2>{p.tip.title}</h2><p>{p.tip.text}</p></div>
+        </aside>
       </div>
+      <section id="questions" className={styles.questions} aria-labelledby="questions-title">
+        <div className={`container ${styles.questionsInner}`}>
+          <div><h2 id="questions-title">{spray ? 'Вопросы о спрее' : 'Вопросы о шампуне'}</h2>
+            <a className={styles.ask} href={`mailto:${site.email}?subject=${encodeURIComponent(productTitle(p) + ' · ' + p.sku)}`}>Задать свой вопрос PUSHII</a>
+          </div>
+          <div className={styles.answers}>{p.questions.map(({ question, answer }, index) =>
+            <details key={question} open={index === 0}><summary>{question}</summary><p>{answer}</p></details>
+          )}</div>
+        </div>
+      </section>
       <div className={`container ${styles.bottom}`}>
-        <section className={styles.details}><h2>О средстве</h2>
+        <section id="details" className={styles.details}><h2>О средстве</h2>
           <details open><summary>{detailsTitle}</summary><p>{p.formula?.text ?? 'Полный состав указан на этикетке приучающего спрея для собак.'}</p>
             {p.formula?.title === 'Активные компоненты' && <p>Полный состав смотрите на этикетке.</p>}
           </details>

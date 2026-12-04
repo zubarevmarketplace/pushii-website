@@ -49,6 +49,15 @@ for (const row of register.trim().split(/\r?\n/).slice(1)) {
   assert.ok(page.includes(`<title>${name} | PUSHII</title>`), sku);
   assert.ok(page.includes(`rel="canonical" href="${canonical}"`), sku);
   assert.ok(page.includes('id="how"') && page.includes(`/visuals/products/${sku.toLowerCase()}.webp`), sku);
+  for (const id of ['how', 'questions', 'details']) {
+    assert.ok(page.includes(`href="#${id}"`) && page.includes(`id="${id}"`), `${sku}: section ${id}`);
+  }
+  const answers = page.match(/<section id="questions"[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.equal((answers.match(/<summary>/g) ?? []).length, 3, `${sku}: buyer questions`);
+  const guide = page.match(/src="(\/visuals\/guides\/[a-z-]+\.webp)"/)?.[1];
+  assert.ok(guide, `${sku}: illustrated guide`);
+  await access(resolve('out', '.' + guide));
+  if (sku.startsWith('SP-')) assert.ok(page.includes('Куда нанести'), sku);
   if (site.mode === 'production') assert.ok((await readFile('out/sitemap.xml', 'utf8')).includes(`<loc>${canonical}</loc>`), sku);
   skuPages.push(file);
   destinations.add(canonical);

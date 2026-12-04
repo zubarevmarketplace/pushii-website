@@ -23,11 +23,28 @@
 .how li::before { content: counter(step); color: var(--ink); background: var(--field); border-radius: 50%; font-weight: 900; line-height: 2rem; text-align: center; }
 .caution { padding-left: 1rem; border-left: 4px solid var(--disc); }
 .caution p { margin-top: .25rem; }
-.note { position: relative; background: var(--field); padding: clamp(1.6rem, 3.2vw, 3rem); border-radius: 2.8rem 2.8rem 2.8rem .35rem; }
-.note svg { color: var(--ink); height: 2rem; margin-bottom: 1rem; transform: rotate(-12deg); }
+.shortcuts { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem 1.25rem; }
+.shortcuts a:not(:first-child), .ask { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; text-decoration: underline; text-underline-offset: .24em; }
+.target { display: grid; width: fit-content; gap: .1rem; background: var(--field); padding: .6rem 1.1rem; margin-top: 1.1rem; border-radius: .9rem; }
+.target span { font-size: .9rem; }
+.target strong { font-size: 1.14rem; }
+.note { overflow: hidden; background: var(--field); border-radius: 2rem 2rem 2rem .35rem; }
+.scene { display: block; width: 100%; height: auto; }
+.noteCopy { padding: clamp(1.4rem, 2.8vw, 2.4rem); }
 .note h2 { max-width: 18ch; }
 .note p { margin-top: 1rem; }
-.bottom { border-top: 1px solid var(--line); padding-top: 2.6rem; }
+.questions { background: var(--field); scroll-margin-top: 1rem; }
+.questionsInner { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(1.5rem, 6vw, 6rem); padding-block: clamp(2.2rem, 5vw, 4.8rem); }
+.questionsInner h2 { max-width: 13ch; }
+.ask { margin-top: .6rem; }
+.answers { border-top: 1px solid var(--ink); }
+.answers details { border-bottom: 1px solid var(--ink); }
+.answers summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; list-style: none; padding: 1rem 0; font-size: clamp(1.03rem, 1.7vw, 1.25rem); font-weight: 800; }
+.answers summary::-webkit-details-marker { display: none; }
+.answers summary::after { content: '+'; font-size: 1.5rem; line-height: 1; }
+.answers details[open] summary::after { content: '−'; }
+.answers p { padding: 0 1.8rem 1.2rem 0; max-width: 64ch; }
+.bottom { padding-top: 2.6rem; }
 .bottom h2 { margin-bottom: 1.25rem; }
 .details details { border-bottom: 1px solid var(--line); padding: .35rem 0; }
 .details summary { font-weight: 800; cursor: pointer; padding: .65rem 0; }
@@ -48,7 +65,8 @@
   .stage { align-self: end; width: min(62%, 15rem); height: 9.5rem; }
   .halo { width: 120%; bottom: -65%; }
   .character { height: 100%; width: 100%; position: absolute; bottom: 0; }
-  .guide, .bottom { grid-template-columns: 1fr; gap: 2rem; }
+  .guide, .bottom, .questionsInner { grid-template-columns: 1fr; gap: 2rem; }
+  .questionsInner h2 { max-width: none; }
   .note h2 { max-width: none; }
   .footer .bar { justify-content: start; gap: 1.25rem; }
 }
