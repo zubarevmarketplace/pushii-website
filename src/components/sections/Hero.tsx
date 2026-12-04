@@ -10,7 +10,7 @@ export function Hero() {
       <div className={styles.heroCopy}>
         <p className={styles.intro}><Paw/> Знакомьтесь, PUSHII</p>
         <h1 id="hero-heading">Забота,<br/>которую<br/>видно</h1>
-        <p className={styles.heroSubtitle}>Шампуни для собак<br/>и кошек</p>
+        <p className={styles.heroSubtitle}>Шампуни и спреи для собак<br/>и кошек</p>
         <p className={styles.heroDescription}>Понятный уход. Тёплый характер.<br/>И много любви в простых вещах.</p>
         <div className={styles.actions}><a className="button" href="#care"><span>Познакомиться<br/>с линейкой</span><Arrow/></a><a className="text-link" href="#about">О бренде</a></div>
       </div>

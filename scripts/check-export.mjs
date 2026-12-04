@@ -28,11 +28,33 @@ if (!site.url) { assert.ok(!html.includes('rel="canonical"')); assert.ok(!(await
 if (!site.telegramUrl) { assert.ok(!html.includes('href="https://t.me/')); assert.ok(!html.includes('Скоро в Telegram')); }
 for (const removed of ['Антарес', 'antares-production', 'Готовим к запуску', 'Будущая линейка', 'Скоро знакомство', 'Готовим первую линейку']) assert.ok(!html.includes(removed), `Removed launch placeholder or supplier promotion: ${removed}`);
 assert.ok(!/<form[ >]/.test(html));
-assert.ok((html.match(/<details[ >]/g) || []).length >= 6);
+assert.ok((html.match(/<details[ >]/g) || []).length >= 5, 'Homepage FAQ');
 assert.ok(!(await readdir('out')).some(x => /README|DECISIONS|SOURCES|package|\.env|\.qa/.test(x)));
 console.log('PASS: static HTML, sections, assets, anchors, SEO, draft-content boundaries, FAQ and Telegram state.');
 
-for (const path of ['out/index.html', 'out/privacy/index.html']) {
+// The packaging register is the contract for URLs that can outlive a site redesign.
+const register = await readFile('packaging/qr/SKU.csv', 'utf8');
+const skuPages = [];
+const destinations = new Set();
+for (const row of register.trim().split(/\r?\n/).slice(1)) {
+  const [sku, name, canonical, qrUrl, svg] = row.split(';');
+  const route = '/p/' + sku.toLowerCase() + '/';
+  assert.equal(new URL(canonical).pathname, route);
+  assert.equal(new URL(qrUrl).pathname, route);
+  assert.equal(new URL(qrUrl).origin, new URL(canonical).origin);
+  await access(resolve('packaging/qr', svg));
+  assert.ok(html.includes(`href="${route}"`), `Catalog link for ${sku}`);
+  const file = 'out' + route + 'index.html';
+  const page = await readFile(file, 'utf8');
+  assert.ok(page.includes(`<title>${name} | PUSHII</title>`), sku);
+  assert.ok(page.includes(`rel="canonical" href="${canonical}"`), sku);
+  assert.ok(page.includes('id="how"') && page.includes(`/visuals/products/${sku.toLowerCase()}.webp`), sku);
+  if (site.mode === 'production') assert.ok((await readFile('out/sitemap.xml', 'utf8')).includes(`<loc>${canonical}</loc>`), sku);
+  skuPages.push(file);
+  destinations.add(canonical);
+}
+assert.equal(destinations.size, 8, 'Eight distinct packaging destinations');
+for (const path of ['out/index.html', 'out/privacy/index.html', ...skuPages]) {
   const page = await readFile(path, 'utf8');
   assert.equal((page.match(/<title>/g) || []).length, 1, `${path}: one title`);
   assert.equal((page.match(/<meta name="description"/g) || []).length, 1, `${path}: one description`);

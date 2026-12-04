@@ -89,7 +89,8 @@
     const link = event.target.closest('a');
     if (!link) return;
     const href = link.getAttribute('href') || '';
-    if (href === '#care') goal('view_products', true);
+    if (href.startsWith('/p/')) goal('open_product_details');
+    if (href === '#care' || href === '/#care') goal('view_products', true);
     if (href.startsWith('mailto:') || href.startsWith('https://t.me/')) goal('click_contact');
   });
   document.addEventListener('toggle', event => {

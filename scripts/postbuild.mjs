@@ -1,4 +1,4 @@
-import { readFile, writeFile, rm } from 'node:fs/promises';
+import { readFile, writeFile, readdir, rm } from 'node:fs/promises';
 
 const site = JSON.parse(await readFile(new URL('../src/config/site.json', import.meta.url), 'utf8'));
 if (!['preview', 'production'].includes(site.mode)) throw new Error('site.mode must be preview or production');
@@ -25,7 +25,9 @@ for (const path of ['out/404.html', 'out/_not-found/index.html']) {
 }
 if (site.metrikaId !== null && (!Number.isSafeInteger(site.metrikaId) || site.metrikaId <= 0)) throw new Error('Invalid Metrika counter ID');
 if (indexable) {
-  const urls = ['/', '/privacy/'].map(path => site.url.replace(/\/$/, '') + path);
+  const productDirs = await readdir('out/p', { withFileTypes: true });
+  const productPaths = productDirs.filter(entry => entry.isDirectory() && !entry.name.startsWith('_')).map(entry => `/p/${entry.name}/`);
+  const urls = ['/', '/privacy/', ...productPaths].map(path => site.url.replace(/\/$/, '') + path);
   await writeFile('out/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(url => `<url><loc>${url.replaceAll('&', '&amp;')}</loc></url>`).join('')}</urlset>\n`);
 } else {
   await rm('out/sitemap.xml', { force: true });
