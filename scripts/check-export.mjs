@@ -53,7 +53,7 @@ for (const row of register.trim().split(/\r?\n/).slice(1)) {
   assert.match(product.gtin13, /^\d{13}$/);
   assert.ok(page.includes(`<title>${product.name} | PUSHII</title>`) && product.name.includes(volume + ' мл'), sku);
   assert.ok(page.includes('Полный состав') && !/(ООО «|Адрес изготовителя|manufacturer)/i.test(page) && page.includes(name), sku);
-  assert.equal(product.image, site.url + '/visuals/bottles/' + sku.toLowerCase() + '.webp');
+  assert.equal(product.image, site.url + '/visuals/v07/' + sku.toLowerCase() + '.webp');
   await access(resolve('out', '.' + new URL(product.image).pathname));
   assert.ok(page.includes(`rel="canonical" href="${canonical}"`), sku);
   assert.ok(page.includes('id="how"') && page.includes(`/visuals/products/${sku.toLowerCase()}.webp`), sku);
@@ -114,5 +114,5 @@ console.log('PASS: social cards, structured data, icons, privacy, consent bounda
 const variants = JSON.parse(await readFile('src/config/image-variants.json', 'utf8'));
 for (const images of Object.values(variants)) for (const image of images) await access(resolve('out', '.' + image.src));
 assert.ok(html.includes('fetchPriority="high"') || html.includes('fetchpriority="high"'), 'Hero has high fetch priority');
-assert.ok(html.includes('/visuals/responsive/hero-pushii-768.webp 768w'), 'Responsive hero is present');
+assert.ok(html.includes('/visuals/responsive/hero-v07-768.webp 768w'), 'Responsive hero is present');
 console.log('PASS: responsive image sources and hero priority.');

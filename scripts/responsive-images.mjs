@@ -2,7 +2,7 @@ import sharp from 'sharp';
 import { mkdir, writeFile } from 'node:fs/promises';
 const manifest = {};
 await mkdir('public/visuals/responsive', { recursive: true });
-for (const name of ['hero-pushii', 'cat-v2', 'dog-v2', 'shampoo-duo-v3']) {
+for (const name of ['hero-v07', 'cat-v2', 'dog-v2', 'shampoo-duo-v3']) {
   const path = `public/visuals/${name}.webp`;
   const metadata = await sharp(path).metadata();
   const variants = [];

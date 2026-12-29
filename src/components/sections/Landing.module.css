@@ -121,3 +121,14 @@
 .catalog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 7vw, 7rem); }
 .catalog h3 { font-size: 1.65rem; margin-bottom: .65rem; }
 @media (max-width: 700px) { .catalog { grid-template-columns: 1fr; } }
+
+/* Keep the full lineup in view on portrait phones. */
+@media (max-width: 767px) {
+  .heroCopy { padding-top: 8px; }
+  .heroCopy .intro, .heroDescription { display: none; }
+  .heroCopy h1 { font-size: clamp(44px, min(14vw, 6.4svh), 62px); }
+  .heroSubtitle { margin-top: 15px; font-size: 19px; }
+  .heroCopy .actions { margin-top: 15px; }
+  .heroArt { height: min(105vw, 398px, 49svh); margin-top: 18px; }
+  .heroPets { width: min(106vw, 414px, 51svh); }
+}

@@ -112,7 +112,7 @@ export const products: Product[] = [
 ];
 
 export const volume = (p: Product) => p.kind === 'daily' || p.kind === 'parasite' ? 250 : 180;
-export const bottle = (p: Product) => `/visuals/bottles/${p.sku.toLowerCase()}.webp`;
+export const bottle = (p: Product) => `/visuals/v07/${p.sku.toLowerCase()}.webp`;
 export const exposure = (p: Product) => p.pet === 'cat' ? '2–3 минуты' : '3–4 минуты';
 
 export function searchTitle(p: Product) {

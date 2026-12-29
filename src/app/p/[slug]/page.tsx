@@ -24,7 +24,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const product = await getProduct(props);
   const title = searchTitle(product) + ' | PUSHII';
   const description = product.intro;
-  const images = [{ url: bottle(product), width: 400, height: 1100, alt: productTitle(product) }];
+  const images = [{ url: bottle(product), width: volume(product) === 250 ? 388 : 529, height: 1100, alt: productTitle(product) }];
   return {
     title, description, alternates: { canonical: productPath(product) },
     openGraph: { type: 'website', siteName: 'PUSHII', locale: 'ru_RU', title, description, url: productPath(product), images },
@@ -70,7 +70,7 @@ export default async function ProductPage(props: Props) {
           <div className={styles.stage}>
             <div className={styles.halo}/>
             <Image className={styles.character} src={productImage(p)} width={600} height={600} alt=""/>
-            <Image className={styles.bottle} src={bottle(p)} width={400} height={1100} alt={`Флакон PUSHII. ${productTitle(p)}`} priority/>
+            <Image className={styles.bottle} src={bottle(p)} width={spray ? 529 : 388} height={1100} alt={`Флакон PUSHII. ${productTitle(p)}`} priority/>
             <div className={styles.measure}><strong>{volume(p)} мл</strong>
               {spray ? <span>3–5 нажатий<br/>{p.kind === 'train' ? 'на лоток или пелёнку' : 'на место метки'}</span>
                 : <span>С 3 месяцев<br/>{p.kind === 'parasite' ? <>Оставить на <span className={styles.time}>{exposure(p)}</span></> : 'Смыть после вспенивания'}</span>}
@@ -117,7 +117,7 @@ export default async function ProductPage(props: Props) {
                 <path d="M65 36Q68 67 93 71Q68 74 65 105Q61 75 37 71Q61 66 65 36Z" fill="#ffe45f"/>
               </g>
             </svg>
-            <Image src={bottle(p)} alt="" width={400} height={1100}/>
+            <Image src={bottle(p)} alt="" width={spray ? 529 : 388} height={1100}/>
           </div>
           <div className={styles.chapter}>
             <p className={styles.kicker}>Энциклопедия PUSHII</p>
