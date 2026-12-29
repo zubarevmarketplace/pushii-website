@@ -1,24 +1,24 @@
 {
-  "/visuals/hero-v07.webp": [
+  "/visuals/studio/hero.webp": [
     {
-      "src": "/visuals/responsive/hero-v07-320.webp",
+      "src": "/visuals/responsive/studio-hero-320.webp",
       "width": 320
     },
     {
-      "src": "/visuals/responsive/hero-v07-480.webp",
+      "src": "/visuals/responsive/studio-hero-480.webp",
       "width": 480
     },
     {
-      "src": "/visuals/responsive/hero-v07-768.webp",
+      "src": "/visuals/responsive/studio-hero-768.webp",
       "width": 768
     },
     {
-      "src": "/visuals/responsive/hero-v07-1024.webp",
+      "src": "/visuals/responsive/studio-hero-1024.webp",
       "width": 1024
     },
     {
-      "src": "/visuals/hero-v07.webp",
-      "width": 1254
+      "src": "/visuals/studio/hero.webp",
+      "width": 1560
     }
   ],
   "/visuals/cat-v2.webp": [

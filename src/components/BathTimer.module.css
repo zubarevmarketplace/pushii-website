@@ -1,0 +1,7 @@
+.timer {background:var(--field);padding:clamp(18px,3vw,34px);border-radius:28px;margin-block:1.25rem}
+.timer h3 {font-size:1.45rem;margin-bottom:.6rem}
+.timer div {display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem}
+.timer button {background:var(--paper);border:0;border-radius:28px;font-weight:800;padding:11px 18px;color:var(--ink)}
+.timer button[aria-pressed=true],.timer div:last-child button:first-child {background:var(--ink);color:white}
+.timer button:disabled {cursor:default}
+.timer span {display:block;font-size:4rem;font-variant-numeric:tabular-nums;font-weight:900;line-height:1.2;margin-top:.7rem}

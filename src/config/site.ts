@@ -10,6 +10,7 @@ export const site = settings as Omit<typeof settings, 'url' | 'telegramUrl' | 'm
 export const isIndexable = site.mode === 'production' && site.publicationReady && !!site.url;
 export const navigation = [
   { href: '#care', label: 'Средства' },
+  { href: '/journal/', label: 'Журнал' },
   { href: '#about', label: 'О PUSHII' },
   { href: '#production', label: 'Производство' },
   { href: '#questions', label: 'Вопросы' },

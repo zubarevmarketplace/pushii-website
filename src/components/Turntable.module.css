@@ -1,0 +1,24 @@
+.section { background:var(--paper); border-bottom:1px solid var(--line); }
+.inner { display:grid; grid-template-columns: minmax(0,1.08fr) minmax(0,1fr); grid-template-areas:'stage title' 'stage controls'; gap:1.75rem clamp(2rem,7vw,7rem); padding-block:clamp(2rem,4vw,4rem); }
+.title { grid-area:title; align-self:end; }
+.title p { margin-top:1rem; max-width:32rem; }
+.stage { grid-area:stage; min-height:clamp(24rem,34vw,30rem); position:relative; isolation:isolate; display:grid; place-items:center; overflow:hidden; border-radius:50% 50% 2rem 2rem / 24% 24% 2rem 2rem; background:radial-gradient(ellipse at 42% 33%,#fff 0%,var(--field) 65%); }
+.stage::before { content:''; position:absolute; width:42%; bottom:3%; height:9%; background:radial-gradient(ellipse,#30103e42 0%,transparent 67%); z-index:-1; }
+.stage canvas, .poster { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.stage canvas { touch-action:pan-y pinch-zoom; cursor:grab; }
+.stage canvas:active { cursor:grabbing; }
+.stage canvas:focus-visible { outline-offset:-6px; border-radius:inherit; }
+.stage button { position:absolute; width:3rem; height:3rem; border:0; background:var(--paper); border-radius:50%; font-size:2.6rem; font-weight:800; line-height:1; padding:0 0 .4rem; color:inherit; }
+.left { left:5%; }
+.right { right:5%; }
+.controls { grid-area:controls; display:flex; flex-direction:column; align-items:flex-start; gap:1.3rem; }
+.views { display:flex; flex-wrap:wrap; gap:.3rem 1.1rem; }
+.views button { padding:0; min-height:44px; border:0; background:transparent; color:inherit; font-weight:800; }
+.views button:hover, .views button[aria-pressed=true] { text-decoration:underline; text-underline-offset:.35rem; }
+.controls a { font-size:1rem; font-weight:800; }
+@media (max-width:767px) {
+  .inner { grid-template-columns:1fr; grid-template-areas:'title' 'stage' 'controls'; gap:1rem; }
+  .stage { min-height:clamp(19rem,88vw,25rem); }
+  .controls { align-items:center; text-align:center; gap:1rem; }
+  .views { justify-content:center; font-size:.94rem; }
+}

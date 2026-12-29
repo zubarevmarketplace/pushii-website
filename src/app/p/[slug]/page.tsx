@@ -1,3 +1,8 @@
+import { outlets, feedback } from '@/data/outlets';
+import { Botanicals } from '@/components/Botanicals';
+import { BathTimer } from '@/components/BathTimer';
+import { Turntable } from '@/components/Turntable';
+import { articles, journalPath } from '@/data/journal';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
@@ -39,7 +44,10 @@ export default async function ProductPage(props: Props) {
     ? (p.pet === 'cat' ? 'cat-tray' : 'dog-pad')
     : (p.pet === 'cat' ? 'cat-towel' : 'dog-bath');
   const toilet = p.pet === 'cat' ? 'Лоток или пелёнка' : 'Пелёнка или лоток';
+  const outlet = outlets[p.sku];
+  const reviews = feedback.filter(review => review.sku === p.sku);
   const guide = formulaGuide(p);
+  const story = articles.find(item => item.sku === p.sku);
   const article = `${p.sku}-${volume(p)}`;
   const schema = {
     '@context': 'https://schema.org', '@type': 'Product',
@@ -64,7 +72,8 @@ export default async function ProductPage(props: Props) {
             <p className={styles.intro}>{p.intro}</p>
             <nav aria-label="На странице средства" className={styles.shortcuts}>
               <a className="button button-dark" href="#how">Как применять</a>
-              <a href="#formula">Что внутри</a><a href="#questions">Вопросы</a><a href="#details">Состав</a>
+              <a href="#turntable">Флакон в 3D</a><a href="#formula">Что внутри</a><a href="#questions">Вопросы</a><a href="#details">Состав</a>
+              {outlet?.available && <a href={`https://www.ozon.ru/product/${outlet.id}/`} target="_blank" rel="noopener noreferrer">Купить на Ozon</a>}
             </nav>
           </div>
           <div className={styles.stage}>
@@ -78,6 +87,7 @@ export default async function ProductPage(props: Props) {
           </div>
         </div>
       </section>
+      <Turntable sku={p.sku}/>
       <div className={`container ${styles.guide}`}>
         <section id="how" className={styles.how}><h2>Как применять</h2>
           {spray && <div className={styles.target}>
@@ -90,6 +100,7 @@ export default async function ProductPage(props: Props) {
             <h3>{p.pet === 'cat' ? 'Если кошка царапает мебель или трогает растения' : 'Если собака грызёт обувь или мебель'}</h3>
             <p>{p.pet === 'cat' ? 'Сделайте 3–4 нажатия на выбранный участок обивки или стены. Для защиты растений направьте распылитель на край горшка или кашпо и сделайте 3–4 нажатия.' : 'Обработайте участок, который собака грызёт. Достаточно 2–3 нажатий на распылитель.'}</p>
           </div>}
+          {p.kind === 'parasite' && <BathTimer min={p.pet === 'cat' ? 2 : 3}/>}
           <div className={styles.caution}><strong>Обратите внимание</strong><p>{spray
             ? 'Не распыляйте средство на питомца. Избегайте попадания в глаза. При первом использовании учитывайте возможную индивидуальную чувствительность к компонентам.'
             : 'Только для наружного применения. Применяйте с трёх месяцев. Избегайте попадания в глаза и на слизистые.'}</p>
@@ -97,28 +108,19 @@ export default async function ProductPage(props: Props) {
             {spray && <p>Если питомец промахнулся, спокойно уберите за ним. Наказание может его напугать.</p>}
           </div>
         </section>
+        <div className={styles.side}>
+          <div><h3>Видеоинструкция · 16 секунд</h3>
+            <video aria-label={`Видеоинструкция без звука. ${productTitle(p)}`} poster={`/how/${p.sku.toLowerCase()}.jpg`} controls playsInline preload="none" width="960" height="600" src={`/how/${p.sku.toLowerCase()}.mp4`}/>
+          </div>
         <aside className={styles.note}>
           <Image src={`/visuals/guides/${illustration}.webp`} width={640} height={426} alt="" className={styles.scene}/>
           <div className={styles.noteCopy}><h2>{p.tip.title}</h2><p>{p.tip.text}</p></div>
         </aside>
+        </div>
       </div>
       <section className={styles.formula} id="formula" aria-labelledby="formula-title">
         <div className={`container ${styles.spread}`}>
-          <div className={styles.specimen} aria-hidden="true">
-            <svg viewBox="0 0 360 360" fill="none">
-              <circle cx="180" cy="180" r="152" fill="var(--disc)"/>
-              <g stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M142 301Q34 275 34 134Q125 177 142 301Z" fill="#e0ed91"/>
-                <path d="M138 300Q85 244 55 177M88 241L54 221M100 256L96 219"/>
-                <path d="M205 290Q209 148 331 121Q322 278 205 290Z" fill="#a7cc92"/>
-                <path d="M207 289L302 159M254 224L291 208M243 239L246 203"/>
-                {Array.from({ length: 9 }, (_, i) => <ellipse key={i} cx="286" cy="69" rx="13" ry="31" fill="#fff8f0" transform={`rotate(${i * 40} 286 101)`}/>)}
-                <circle cx="286" cy="101" r="21" fill="#ffe45f"/>
-                <path d="M65 36Q68 67 93 71Q68 74 65 105Q61 75 37 71Q61 66 65 36Z" fill="#ffe45f"/>
-              </g>
-            </svg>
-            <Image src={bottle(p)} alt="" width={spray ? 529 : 388} height={1100}/>
-          </div>
+          <Botanicals sku={p.sku} src={bottle(p)}/>
           <div className={styles.chapter}>
             <p className={styles.kicker}>Энциклопедия PUSHII</p>
             <h2 id="formula-title">{guide.title}</h2>
@@ -145,6 +147,16 @@ export default async function ProductPage(props: Props) {
           )}</div>
         </div>
       </section>
+      {reviews.length > 0 && <section className="container section"><h2>Отзывы владельцев</h2>
+        {reviews.map((review,i) => <figure key={i}>
+          {review.photo && <Image src={review.photo} alt={review.alt ?? ''} width={480} height={480}/>}
+          <blockquote>{review.text}</blockquote><figcaption>{review.author}</figcaption>
+        </figure>)}
+      </section>}
+      {story && <div className="container"><a href={journalPath(story.slug)} className={styles.article}>
+        <Image src={story.image} width={640} height={426} alt={story.alt}/>
+        <div><strong>Журнал PUSHII</strong><h2>{story.title}</h2><p>{story.intro}</p><span className="text-link">Читать статью</span></div>
+      </a></div>}
       <div className={`container ${styles.bottom}`}>
         <section id="details" className={styles.details}><h2>О средстве</h2>
           <dl className={styles.facts}>

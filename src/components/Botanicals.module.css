@@ -1,0 +1,7 @@
+.wrap { width:min(100%,29rem); margin:auto; }
+.art { position:relative; aspect-ratio:1; background-size:cover; border-radius:44% 44% 7% 44%; }
+.art img { height:100%; width:auto; position:absolute; top:0; left:50%; transform:translateX(-50%) rotate(9deg); filter:drop-shadow(-10px 12px 6px #30103e42); }
+.art button { position:absolute; transform:translate(-50%,-50%); width:44px; height:44px; display:grid; place-items:center; background:var(--paper); color:var(--ink); font-size:26px; font-weight:900; border:0; border-radius:50%; box-shadow:0 2px 12px #30103e40; }
+.art button[aria-pressed=true],.art button:hover { color:white; background:var(--ink); }
+.wrap p { text-align:center; font-size:16px; margin:1rem auto 0; min-height:4.7em; max-width:42ch; }
+@media(max-width:700px){.wrap {width:min(100%,22rem)}.wrap p {min-height:0}}

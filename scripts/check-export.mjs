@@ -6,7 +6,7 @@ const html = await readFile('out/index.html', 'utf8');
 const site = JSON.parse(await readFile('src/config/site.json', 'utf8'));
 assert.equal((html.match(/<h1[ >]/g) || []).length, 1, 'One H1');
 assert.match(html, /<html[^>]*lang="ru"/);
-for (const id of ['care', 'about', 'production', 'questions', 'contacts']) assert.ok(html.includes(`id="${id}"`), `Section ${id}`);
+for (const id of ['finder', 'care', 'about', 'production', 'questions', 'contacts']) assert.ok(html.includes(`id="${id}"`), `Section ${id}`);
 for (const match of html.matchAll(/(?:src|href)="(\/[^"?#]*)/g)) {
   const path = decodeURIComponent(match[1]);
   if (path === '/') continue;
@@ -57,10 +57,17 @@ for (const row of register.trim().split(/\r?\n/).slice(1)) {
   await access(resolve('out', '.' + new URL(product.image).pathname));
   assert.ok(page.includes(`rel="canonical" href="${canonical}"`), sku);
   assert.ok(page.includes('id="how"') && page.includes(`/visuals/products/${sku.toLowerCase()}.webp`), sku);
-  for (const id of ['how', 'formula', 'questions', 'details']) {
+  for (const id of ['how', 'turntable', 'formula', 'questions', 'details']) {
     assert.ok(page.includes(`href="#${id}"`) && page.includes(`id="${id}"`), `${sku}: section ${id}`);
   }
   assert.ok(page.includes('Энциклопедия PUSHII') && page.includes('Что выяснили учёные') && /href="https:\/\/(pubmed.ncbi.nlm.nih.gov|www.sciencedirect.com)\//.test(page), sku);
+  const stem = sku.toLowerCase();
+  for (const asset of [`/how/${stem}.mp4`, `/how/${stem}.jpg`, `/turntable/${stem}.webp`, `/visuals/flora/${stem}.webp`]) {
+    assert.ok(page.includes(asset), asset);
+    await access(resolve('out', '.' + asset));
+  }
+  assert.equal(page.includes('Таймер для купания'), sku.endsWith('-PAR'), sku);
+  assert.match(page, /href="\/journal\/[a-z-]+\/"/);
   const answers = page.match(/<section id="questions"[\s\S]*?<\/section>/)?.[0] ?? '';
   assert.equal((answers.match(/<summary>/g) ?? []).length, 3, `${sku}: buyer questions`);
   const guide = page.match(/src="(\/visuals\/guides\/[a-z-]+\.webp)"/)?.[1];
@@ -114,5 +121,18 @@ console.log('PASS: social cards, structured data, icons, privacy, consent bounda
 const variants = JSON.parse(await readFile('src/config/image-variants.json', 'utf8'));
 for (const images of Object.values(variants)) for (const image of images) await access(resolve('out', '.' + image.src));
 assert.ok(html.includes('fetchPriority="high"') || html.includes('fetchpriority="high"'), 'Hero has high fetch priority');
-assert.ok(html.includes('/visuals/responsive/hero-v07-768.webp 768w'), 'Responsive hero is present');
+assert.ok(html.includes('/visuals/responsive/studio-hero-768.webp 768w'), 'Responsive hero is present');
 console.log('PASS: responsive image sources and hero priority.');
+
+const entries = (await readdir('out/journal', { withFileTypes: true })).filter(x => x.isDirectory() && !x.name.startsWith('_'));
+assert.ok(entries.length >= 8);
+for (const path of ['/journal/', ...entries.map(x => '/journal/' + x.name + '/')]) {
+  const page = await readFile('out'+path+'index.html', 'utf8');
+  assert.equal((page.match(/<h1[ >]/g) || []).length, 1, path);
+  assert.equal((page.match(/<title>/g) || []).length, 1, path);
+  if (site.mode === 'production') {
+    assert.ok(page.includes(`rel="canonical" href="${site.url}${path}"`), path);
+    assert.ok((await readFile('out/sitemap.xml','utf8')).includes(`<loc>${site.url}${path}</loc>`), path);
+  }
+}
+console.log('PASS: journal, product media, timer placement and internal links.');

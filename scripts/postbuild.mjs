@@ -27,7 +27,9 @@ if (site.metrikaId !== null && (!Number.isSafeInteger(site.metrikaId) || site.me
 if (indexable) {
   const productDirs = await readdir('out/p', { withFileTypes: true });
   const productPaths = productDirs.filter(entry => entry.isDirectory() && !entry.name.startsWith('_')).map(entry => `/p/${entry.name}/`);
-  const urls = ['/', '/privacy/', ...productPaths].map(path => site.url.replace(/\/$/, '') + path);
+  const journal = await readdir('out/journal', { withFileTypes: true });
+  const articles = journal.filter(entry => entry.isDirectory() && !entry.name.startsWith('_')).map(entry => `/journal/${entry.name}/`);
+  const urls = ['/', '/privacy/', ...productPaths, '/journal/', ...articles].map(path => site.url.replace(/\/$/, '') + path);
   await writeFile('out/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(url => `<url><loc>${url.replaceAll('&', '&amp;')}</loc></url>`).join('')}</urlset>\n`);
 } else {
   await rm('out/sitemap.xml', { force: true });

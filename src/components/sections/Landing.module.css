@@ -132,3 +132,4 @@
   .heroArt { height: min(105vw, 398px, 49svh); margin-top: 18px; }
   .heroPets { width: min(106vw, 414px, 51svh); }
 }
+.bath { margin-top:2rem; border-radius:36px 36px 36px 6px; width:100%; }
