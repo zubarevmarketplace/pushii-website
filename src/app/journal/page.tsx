@@ -33,7 +33,7 @@ export default function Journal() {
       <div className={`container ${styles.spread}`}>
         <div>
           <h1>Журнал PUSHII</h1>
-          <p>О жизни с кошкой и собакой. От первой пелёнки до серьёзных вопросов о составе шампуня.</p>
+          <p>Как приучить котёнка к лотку, познакомить щенка с пелёнкой и выбрать шампунь для первого купания.</p>
         </div>
         <div className={styles.friends} aria-hidden="true">
           <Image src="/visuals/products/sh-dog-daily.webp" width={600} height={600} alt="" priority/>

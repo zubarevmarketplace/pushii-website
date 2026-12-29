@@ -125,7 +125,15 @@ assert.ok(html.includes('/visuals/responsive/studio-hero-768.webp 768w'), 'Respo
 console.log('PASS: responsive image sources and hero priority.');
 
 const entries = (await readdir('out/journal', { withFileTypes: true })).filter(x => x.isDirectory() && !x.name.startsWith('_'));
-assert.ok(entries.length >= 8);
+assert.ok(entries.length >= 10);
+for (const [pet, slug] of [['cat', 'pervoe-kupanie-kotenka'], ['dog', 'pervoe-kupanie-shchenka']]) {
+  const story = '/journal/' + slug + '/';
+  const product = '/p/sh-' + pet + '-daily/';
+  for (const [source, target] of [['/journal/', story], [product, story], [story, product]]) {
+    const body = (await readFile('out' + source + 'index.html', 'utf8')).split('</head>').pop();
+    assert.ok(body.includes('href="' + target + '"'), source + ' -> ' + target);
+  }
+}
 for (const path of ['/journal/', ...entries.map(x => '/journal/' + x.name + '/')]) {
   const page = await readFile('out'+path+'index.html', 'utf8');
   assert.equal((page.match(/<h1[ >]/g) || []).length, 1, path);

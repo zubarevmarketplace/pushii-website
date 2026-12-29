@@ -47,7 +47,10 @@ export default async function ProductPage(props: Props) {
   const outlet = outlets[p.sku];
   const reviews = feedback.filter(review => review.sku === p.sku);
   const guide = formulaGuide(p);
-  const story = articles.find(item => item.sku === p.sku);
+  const [story, extra] = articles.filter(item => item.sku === p.sku);
+  const heading = p.kind === 'train'
+    ? (p.pet === 'cat' ? 'Спрей для приучения котят к лотку' : 'Спрей для приучения щенков к пелёнке')
+    : p.kind === 'parasite' ? 'Шампунь для отпугивания блох и клещей' : p.name;
   const article = `${p.sku}-${volume(p)}`;
   const schema = {
     '@context': 'https://schema.org', '@type': 'Product',
@@ -68,7 +71,7 @@ export default async function ProductPage(props: Props) {
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroCopy}>
             <p className={styles.pet}><Paw/>{audience[p.pet]}</p>
-            <h1 id="title">{p.kind === 'parasite' ? 'Шампунь от паразитов' : p.name}<span className="sr-only"> {audience[p.pet].toLowerCase()}</span></h1>
+            <h1 id="title">{heading}{(p.kind === 'daily' || p.kind === 'deter') && <span className="sr-only"> {audience[p.pet].toLowerCase()}</span>}</h1>
             <p className={styles.intro}>{p.intro}</p>
             <nav aria-label="На странице средства" className={styles.shortcuts}>
               <a className="button button-dark" href="#how">Как применять</a>
@@ -156,7 +159,9 @@ export default async function ProductPage(props: Props) {
       {story && <div className="container"><a href={journalPath(story.slug)} className={styles.article}>
         <Image src={story.image} width={640} height={426} alt={story.alt}/>
         <div><strong>Журнал PUSHII</strong><h2>{story.title}</h2><p>{story.intro}</p><span className="text-link">Читать статью</span></div>
-      </a></div>}
+      </a>
+        {extra && <p><a className="text-link" href={journalPath(extra.slug)}>{extra.title}</a></p>}
+      </div>}
       <div className={`container ${styles.bottom}`}>
         <section id="details" className={styles.details}><h2>О средстве</h2>
           <dl className={styles.facts}>
