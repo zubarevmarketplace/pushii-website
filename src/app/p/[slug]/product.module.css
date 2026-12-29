@@ -12,9 +12,18 @@
 .pet svg { width: 1.55rem; height: auto; }
 .hero h1 { font-size: clamp(2.6rem, 4.65vw, 4.65rem); line-height: 1.01; letter-spacing: -.05em; text-wrap: balance; overflow-wrap: anywhere; }
 .intro { font-size: clamp(1.05rem, 1.6vw, 1.35rem); line-height: 1.5; margin: 1.35rem 0 1.6rem; max-width: 39rem; }
-.stage { position: relative; display: grid; align-items: end; justify-items: center; min-width: 0; isolation: isolate; }
-.halo { position: absolute; z-index: -1; width: 105%; aspect-ratio: 1; bottom: -27%; border-radius: 50%; background: var(--disc); }
-.character { width: min(100%, 27rem); max-height: 26rem; object-fit: contain; object-position: center bottom; }
+.stage { position: relative; min-height: 27rem; isolation: isolate; }
+.halo { position: absolute; z-index: -1; width: 94%; aspect-ratio: 1; bottom: -24%; left: 3%; border-radius: 50%; background: var(--disc); }
+.character { position: absolute; width: 54%; height: auto; bottom: 0; left: -3%; }
+.bottle { position: absolute; height: 99%; width: 39%; object-fit: contain; bottom: 1%; left: 31%; filter: drop-shadow(5px 10px 6px #30103e26); }
+.measure { position: absolute; top: 24%; left: 69%; width: 36%; font-weight: 800; line-height: 1.25; }
+.measure strong { display: block; font-size: clamp(1.45rem, 2.6vw, 2.5rem); letter-spacing: -.05em; margin-bottom: .35rem; }
+.measure span { font-size: clamp(.88rem, 1.3vw, 1.1rem); }
+.facts { margin-bottom: 1rem; }
+.facts div { display: grid; grid-template-columns: 40% 1fr; gap: .75rem; border-bottom: 1px solid var(--line); padding-block: .7rem; }
+.facts dd { margin: 0; font-weight: 800; overflow-wrap: anywhere; }
+.test, .extra p { margin-top: .75rem; }
+.extra { margin-bottom: 1.5rem; }
 .guide, .bottom { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .88fr); gap: clamp(2.5rem, 7vw, 7rem); align-items: start; padding-block: clamp(3rem, 6vw, 6rem); }
 .page main h2 { font-size: clamp(1.8rem, 3vw, 2.85rem); }
 .how { scroll-margin-top: 1rem; }
@@ -62,11 +71,34 @@
   .hero h1 { font-size: clamp(2.05rem, 8.6vw, 3.4rem); }
   .pet { margin-bottom: .65rem; }
   .intro { margin-block: .85rem 1.05rem; }
-  .stage { align-self: end; width: min(62%, 15rem); height: 9.5rem; }
-  .halo { width: 120%; bottom: -65%; }
-  .character { height: 100%; width: 100%; position: absolute; bottom: 0; }
+  .stage { align-self: center; width: min(96%, 24rem); min-height: clamp(16rem, 78vw, 21rem); }
+  .measure { left: 68%; width: 37%; }
+  .measure span { font-size: .85rem; }
+  .halo { bottom: -32%; }
   .guide, .bottom, .questionsInner { grid-template-columns: 1fr; gap: 2rem; }
   .questionsInner h2 { max-width: none; }
   .note h2 { max-width: none; }
   .footer .bar { justify-content: start; gap: 1.25rem; }
+}
+.time { white-space: nowrap; } @media (max-width: 360px) { .hero h1 { font-size: 9vw; } .shortcuts { gap: .3rem .85rem; } }
+
+.formula { background: var(--field); }
+.spread, .study { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr); gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(2.5rem, 5vw, 5rem); }
+.spread { align-items: center; }
+.specimen { position: relative; width: min(100%, 28rem); justify-self: center; }
+.specimen svg { width: 100%; display: block; }
+.specimen img { height: 100%; width: auto; position: absolute; top: -3%; left: 50%; transform: translateX(-50%) rotate(-9deg); filter: drop-shadow(7px 9px 5px #30103e32); }
+.kicker { font-size: 1rem; font-weight: 900; margin-bottom: .8rem; }
+.chapter h2 { margin-bottom: 1.5rem; }
+.chapter details { border-top: 1px solid #30103e55; }
+.chapter summary { font-size: clamp(1.1rem, 1.7vw, 1.4rem); font-weight: 850; padding: 1rem 0; cursor: pointer; }
+.chapter details p { padding-bottom: 1.25rem; }
+.formula a { display: inline-block; font-weight: 800; margin-top: 1rem; text-underline-offset: .22em; }
+.study { border-top: 2px solid var(--ink); }
+.study h3 { font-size: clamp(1.6rem, 2.5vw, 2.4rem); letter-spacing: -.035em; line-height: 1.1; }
+.study p + p { margin-top: .8rem; }
+.page .questions { background: var(--paper); border-bottom: 1px solid var(--line); }
+@media (max-width: 700px) {
+  .spread, .study { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .specimen { width: min(72%, 16rem); }
 }

@@ -1,23 +1,23 @@
 {
-  "/visuals/hero-shampoos-v3.webp": [
+  "/visuals/hero-pushii.webp": [
     {
-      "src": "/visuals/responsive/hero-shampoos-v3-320.webp",
+      "src": "/visuals/responsive/hero-pushii-320.webp",
       "width": 320
     },
     {
-      "src": "/visuals/responsive/hero-shampoos-v3-480.webp",
+      "src": "/visuals/responsive/hero-pushii-480.webp",
       "width": 480
     },
     {
-      "src": "/visuals/responsive/hero-shampoos-v3-768.webp",
+      "src": "/visuals/responsive/hero-pushii-768.webp",
       "width": 768
     },
     {
-      "src": "/visuals/responsive/hero-shampoos-v3-1024.webp",
+      "src": "/visuals/responsive/hero-pushii-1024.webp",
       "width": 1024
     },
     {
-      "src": "/visuals/hero-shampoos-v3.webp",
+      "src": "/visuals/hero-pushii.webp",
       "width": 1254
     }
   ],

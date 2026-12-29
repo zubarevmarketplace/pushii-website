@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation';
 import { Logo, Paw } from '@/components/ui/Brand';
 import { ProductLinks } from '@/components/ProductLinks';
 import { site } from '@/config/site';
-import { audience, instructions, productImage, productPath, products, productTitle } from '@/data/products';
+import { audience, bottle, exposure, instructions, searchTitle, volume, productImage, productPath, products, productTitle } from '@/data/products';
+import { formulaGuide } from '@/data/formulaGuide';
 import styles from './product.module.css';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -21,9 +22,9 @@ async function getProduct({ params }: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const product = await getProduct(props);
-  const title = productTitle(product) + ' | PUSHII';
+  const title = searchTitle(product) + ' | PUSHII';
   const description = product.intro;
-  const images = [{ url: productImage(product), width: 600, height: 600, alt: productTitle(product) }];
+  const images = [{ url: bottle(product), width: 400, height: 1100, alt: productTitle(product) }];
   return {
     title, description, alternates: { canonical: productPath(product) },
     openGraph: { type: 'website', siteName: 'PUSHII', locale: 'ru_RU', title, description, url: productPath(product), images },
@@ -37,8 +38,15 @@ export default async function ProductPage(props: Props) {
   const illustration = spray
     ? (p.pet === 'cat' ? 'cat-tray' : 'dog-pad')
     : (p.pet === 'cat' ? 'cat-towel' : 'dog-bath');
-  const toilet = p.pet === 'cat' ? 'Лоток' : 'Пелёнка или лоток';
-  const detailsTitle = p.formula?.title ?? 'Состав';
+  const toilet = p.pet === 'cat' ? 'Лоток или пелёнка' : 'Пелёнка или лоток';
+  const guide = formulaGuide(p);
+  const article = `${p.sku}-${volume(p)}`;
+  const schema = {
+    '@context': 'https://schema.org', '@type': 'Product',
+    name: searchTitle(p), sku: article, gtin13: p.gtin, description: p.intro,
+    brand: { '@type': 'Brand', name: 'PUSHII' },
+    image: site.url + bottle(p), url: site.url + productPath(p),
+  };
   const related = products.filter(other => other.pet === p.pet && other.sku !== p.sku);
   return <div className={styles.page} data-kind={p.kind}>
     <a className="skip-link" href="#main">Перейти к содержимому</a>
@@ -47,18 +55,27 @@ export default async function ProductPage(props: Props) {
       <a href="/#care" className={styles.catalogLink}>Все средства</a>
     </div></header>
     <main id="main">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}/>
       <section className={styles.hero} aria-labelledby="title">
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroCopy}>
             <p className={styles.pet}><Paw/>{audience[p.pet]}</p>
-            <h1 id="title">{p.name}<span className="sr-only"> {audience[p.pet].toLowerCase()}</span></h1>
+            <h1 id="title">{p.kind === 'parasite' ? 'Шампунь от паразитов' : p.name}<span className="sr-only"> {audience[p.pet].toLowerCase()}</span></h1>
             <p className={styles.intro}>{p.intro}</p>
             <nav aria-label="На странице средства" className={styles.shortcuts}>
               <a className="button button-dark" href="#how">Как применять</a>
-              <a href="#questions">Вопросы</a><a href="#details">Состав</a>
+              <a href="#formula">Что внутри</a><a href="#questions">Вопросы</a><a href="#details">Состав</a>
             </nav>
           </div>
-          <div className={styles.stage} aria-hidden="true"><div className={styles.halo}/><Image className={styles.character} src={productImage(p)} width={600} height={600} alt="" priority/></div>
+          <div className={styles.stage}>
+            <div className={styles.halo}/>
+            <Image className={styles.character} src={productImage(p)} width={600} height={600} alt=""/>
+            <Image className={styles.bottle} src={bottle(p)} width={400} height={1100} alt={`Флакон PUSHII. ${productTitle(p)}`} priority/>
+            <div className={styles.measure}><strong>{volume(p)} мл</strong>
+              {spray ? <span>3–5 нажатий<br/>{p.kind === 'train' ? 'на лоток или пелёнку' : 'на место метки'}</span>
+                : <span>С 3 месяцев<br/>{p.kind === 'parasite' ? <>Оставить на <span className={styles.time}>{exposure(p)}</span></> : 'Смыть после вспенивания'}</span>}
+            </div>
+          </div>
         </div>
       </section>
       <div className={`container ${styles.guide}`}>
@@ -67,10 +84,15 @@ export default async function ProductPage(props: Props) {
             <span>Куда нанести</span>
             <strong>{p.kind === 'train' ? toilet : 'Очищенное место метки'}</strong>
           </div>}
+          {p.kind === 'deter' && <p className={styles.test}>Сначала проверьте спрей на незаметном участке поверхности.</p>}
           <ol>{instructions(p).map(step => <li key={step}>{step}</li>)}</ol>
+          {p.kind === 'deter' && <div className={styles.extra}>
+            <h3>{p.pet === 'cat' ? 'Если кошка царапает мебель или трогает растения' : 'Если собака грызёт обувь или мебель'}</h3>
+            <p>{p.pet === 'cat' ? 'Сделайте 3–4 нажатия на выбранный участок обивки или стены. Для защиты растений направьте распылитель на край горшка или кашпо и сделайте 3–4 нажатия.' : 'Обработайте участок, который собака грызёт. Достаточно 2–3 нажатий на распылитель.'}</p>
+          </div>}
           <div className={styles.caution}><strong>Обратите внимание</strong><p>{spray
             ? 'Не распыляйте средство на питомца. Избегайте попадания в глаза. При первом использовании учитывайте возможную индивидуальную чувствительность к компонентам.'
-            : 'Только для наружного применения. Возрастные ограничения и частоту применения проверьте на этикетке вашего флакона.'}</p>
+            : 'Только для наружного применения. Применяйте с трёх месяцев. Избегайте попадания в глаза и на слизистые.'}</p>
             {p.kind === 'parasite' && <p>Шампунь не является лекарственным средством.</p>}
             {spray && <p>Если питомец промахнулся, спокойно уберите за ним. Наказание может его напугать.</p>}
           </div>
@@ -80,6 +102,39 @@ export default async function ProductPage(props: Props) {
           <div className={styles.noteCopy}><h2>{p.tip.title}</h2><p>{p.tip.text}</p></div>
         </aside>
       </div>
+      <section className={styles.formula} id="formula" aria-labelledby="formula-title">
+        <div className={`container ${styles.spread}`}>
+          <div className={styles.specimen} aria-hidden="true">
+            <svg viewBox="0 0 360 360" fill="none">
+              <circle cx="180" cy="180" r="152" fill="var(--disc)"/>
+              <g stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M142 301Q34 275 34 134Q125 177 142 301Z" fill="#e0ed91"/>
+                <path d="M138 300Q85 244 55 177M88 241L54 221M100 256L96 219"/>
+                <path d="M205 290Q209 148 331 121Q322 278 205 290Z" fill="#a7cc92"/>
+                <path d="M207 289L302 159M254 224L291 208M243 239L246 203"/>
+                {Array.from({ length: 9 }, (_, i) => <ellipse key={i} cx="286" cy="69" rx="13" ry="31" fill="#fff8f0" transform={`rotate(${i * 40} 286 101)`}/>)}
+                <circle cx="286" cy="101" r="21" fill="#ffe45f"/>
+                <path d="M65 36Q68 67 93 71Q68 74 65 105Q61 75 37 71Q61 66 65 36Z" fill="#ffe45f"/>
+              </g>
+            </svg>
+            <Image src={bottle(p)} alt="" width={400} height={1100}/>
+          </div>
+          <div className={styles.chapter}>
+            <p className={styles.kicker}>Энциклопедия PUSHII</p>
+            <h2 id="formula-title">{guide.title}</h2>
+            {guide.parts.map(([label, copy], i) => <details key={label} open={i === 0}>
+              <summary>{label}</summary><p>{copy}</p>
+            </details>)}
+            <a href="#details">Посмотреть полный состав</a>
+          </div>
+        </div>
+        <div className={`container ${styles.study}`}>
+          <div><p className={styles.kicker}>Что выяснили учёные</p><h3>{guide.question}</h3></div>
+          <div><p>{guide.finding}</p><p>{guide.limit}</p>
+            <a href={guide.url} referrerPolicy="no-referrer">{guide.source}</a>
+          </div>
+        </div>
+      </section>
       <section id="questions" className={styles.questions} aria-labelledby="questions-title">
         <div className={`container ${styles.questionsInner}`}>
           <div><h2 id="questions-title">{spray ? 'Вопросы о спрее' : 'Вопросы о шампуне'}</h2>
@@ -92,13 +147,15 @@ export default async function ProductPage(props: Props) {
       </section>
       <div className={`container ${styles.bottom}`}>
         <section id="details" className={styles.details}><h2>О средстве</h2>
-          <details open><summary>{detailsTitle}</summary><p>{p.formula?.text ?? 'Полный состав указан на этикетке приучающего спрея для собак.'}</p>
-            {p.formula?.title === 'Активные компоненты' && <p>Полный состав смотрите на этикетке.</p>}
-          </details>
-          <details><summary>Как хранить</summary><p>{p.kind === 'deter'
-            ? 'Храните в защищённом от света месте, недоступном для детей. Срок годности — 36 месяцев с даты изготовления. Температура хранения указана на флаконе.'
-            : p.sku === 'SP-CAT-YES' ? 'Храните при температуре от +2 до +30 °C в защищённом от света месте, недоступном для детей.'
-            : 'Условия хранения, срок годности и номер партии смотрите на упаковке.'}</p></details>
+          <dl className={styles.facts}>
+            <div><dt>Объём</dt><dd>{volume(p)} мл</dd></div>
+            <div><dt>Артикул</dt><dd>{article}</dd></div>
+            <div><dt>Страна производства</dt><dd>Россия</dd></div>
+            <div><dt>Срок годности</dt><dd>36 месяцев</dd></div>
+          </dl>
+          <details open><summary>Полный состав</summary><p>{p.ingredients}</p></details>
+          <details><summary>Как хранить</summary><p>Храните при температуре от +2 до +30 °C в защищённом от света и недоступном для детей месте. Дату окончания срока годности смотрите на флаконе.</p></details>
+          <details><summary>Как задать вопрос о флаконе</summary><p>Напишите <a href={`mailto:${site.email}?subject=${article}`}>команде PUSHII</a>. Укажите номер партии с упаковки и штрихкод {p.gtin}.</p></details>
         </section>
         <section className={styles.related}><h2>Ещё для {p.pet === 'cat' ? 'кошек' : 'собак'}</h2><ProductLinks items={related}/></section>
       </div>
