@@ -25,7 +25,9 @@ if (site.mode === 'production') {
   assert.ok(!(await readFile('out/robots.txt', 'utf8')).includes('Disallow: /'));
 }
 if (!site.url) { assert.ok(!html.includes('rel="canonical"')); assert.ok(!(await readdir('out')).includes('sitemap.xml')); }
-if (!site.telegramUrl) { assert.ok(!html.includes('href="https://t.me/')); assert.ok(!html.includes('Скоро в Telegram')); }
+assert.equal(site.telegramUrl, 'https://t.me/pushii_bot');
+assert.ok(html.includes(`href="${site.telegramUrl}?start=help"`));
+assert.doesNotMatch(html, /href="(?:tel|mailto):/);
 for (const removed of ['Адрес изготовителя', 'ООО «', 'Готовим к запуску', 'Будущая линейка', 'Скоро знакомство', 'Готовим первую линейку']) assert.ok(!html.includes(removed), `Removed launch placeholder or supplier promotion: ${removed}`);
 assert.ok(!/<form[ >]/.test(html));
 assert.ok((html.match(/<details[ >]/g) || []).length >= 5, 'Homepage FAQ');
@@ -46,6 +48,8 @@ for (const row of register.trim().split(/\r?\n/).slice(1)) {
   assert.ok(html.includes(`href="${route}"`), `Catalog link for ${sku}`);
   const file = 'out' + route + 'index.html';
   const page = await readFile(file, 'utf8');
+  assert.ok(page.split('</header>')[0].includes(`href="${site.telegramUrl}?start=help_${sku}"`), sku);
+  assert.doesNotMatch(page, /href="(?:tel|mailto):/);
   const product = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] || '{}');
   const volume = sku.startsWith('SP-') ? 180 : 250;
   assert.equal(product['@type'], 'Product');

@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { navigation, site } from '@/config/site';
-import { Logo, Arrow } from './ui/Brand';
+import { navigation } from '@/config/site';
+import { TelegramLink } from '@/components/TelegramLink';
+import { Logo } from './ui/Brand';
 import styles from './Header.module.css';
 
 export function Header() {
@@ -41,8 +42,8 @@ export function Header() {
       </button>
       <nav id="main-navigation" aria-label="Основная навигация" className={`${styles.nav} ${open ? styles.expanded : ''}`} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget) && event.relatedTarget !== button.current) setOpen(false); }}>
         {navigation.map(item => <a key={item.href} href={item.href} onClick={() => navigate(item.href)}>{item.label}</a>)}
-        {site.telegramUrl && <a className={styles.telegram} href={site.telegramUrl} target="_blank" rel="noopener noreferrer">Telegram <Arrow diagonal /></a>}
       </nav>
+      <TelegramLink/>
     </div>
   </header>;
 }

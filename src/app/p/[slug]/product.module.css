@@ -2,7 +2,8 @@
 .page[data-kind=parasite] { --field: #efe3fa; --disc: #ceb2e6; }
 .page[data-kind=train] { --field: #fff1bb; --disc: #f4d46d; }
 .page[data-kind=deter] { --field: #f9e1e6; --disc: #eeb1be; }
-.header { background: var(--paper); }
+.header { background: var(--paper); position:sticky; top:0; z-index:20; }
+.catalogLink { margin-left:auto; }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 5.2rem; }
 .catalogLink { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; font-weight: 800; }
 .hero { background: var(--field); overflow: hidden; }
@@ -106,3 +107,10 @@
 .article span { text-decoration:underline; }
 .article:hover h2 { color:var(--green-dark); }
 @media(max-width:700px){.article{grid-template-columns:1fr;gap:1.5rem}}
+
+@media(min-width: 601px) { .shortcuts a.mobileCatalog:not(:first-child) { display:none; } }
+@media(max-width: 600px) {
+  .catalogLink { display:none; }
+  .header .bar { gap:6px; }
+  .header img { width:min(26vw,104px); height:auto; }
+}

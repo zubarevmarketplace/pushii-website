@@ -66,3 +66,9 @@
   .bottle img { height: 9.5rem; }
   .bottle strong { font-size: 1.05em; }
 }
+
+@media(max-width:720px) {
+  header.nav nav { order:1; width:100%; justify-content:center; }
+  header.nav img { width:min(25vw,100px); }
+}
+@media(max-width:359px) { header.nav { width:calc(100% - 24px); gap:6px; } }

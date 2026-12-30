@@ -2,7 +2,7 @@ import settings from './site.json';
 
 export const site = settings as Omit<typeof settings, 'url' | 'telegramUrl' | 'metrikaId' | 'yandexVerification' | 'googleVerification'> & {
   url: string | null;
-  telegramUrl: string | null;
+  telegramUrl: string;
   metrikaId: number | null;
   yandexVerification: string | null;
   googleVerification: string | null;
@@ -16,3 +16,6 @@ export const navigation = [
   { href: '#questions', label: 'Вопросы' },
   { href: '#contacts', label: 'Контакты' },
 ] as const;
+
+export const supportUrl = (sku?: string) =>
+  `${site.telegramUrl}?start=${sku ? 'help_' + sku : 'help'}`;

@@ -11,6 +11,8 @@ import { ProductLinks } from '@/components/ProductLinks';
 import { site } from '@/config/site';
 import { audience, bottle, exposure, instructions, searchTitle, volume, productImage, productPath, products, productTitle } from '@/data/products';
 import { formulaGuide } from '@/data/formulaGuide';
+import { TelegramLink } from '@/components/TelegramLink';
+import { supportUrl } from '@/config/site';
 import styles from './product.module.css';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -64,6 +66,7 @@ export default async function ProductPage(props: Props) {
     <header className={styles.header}><div className={`container ${styles.bar}`}>
       <a href="/" aria-label="PUSHII — на главную"><Logo width={128}/></a>
       <a href="/#care" className={styles.catalogLink}>Все средства</a>
+      <TelegramLink sku={p.sku}/>
     </div></header>
     <main id="main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}/>
@@ -75,7 +78,7 @@ export default async function ProductPage(props: Props) {
             <p className={styles.intro}>{p.intro}</p>
             <nav aria-label="На странице средства" className={styles.shortcuts}>
               <a className="button button-dark" href="#how">Как применять</a>
-              <a href="#turntable">Флакон в 3D</a><a href="#formula">Что внутри</a><a href="#questions">Вопросы</a><a href="#details">Состав</a>
+              <a className={styles.mobileCatalog} href="/#care">Все средства</a><a href="#turntable">Флакон в 3D</a><a href="#formula">Что внутри</a><a href="#questions">Вопросы</a><a href="#details">Состав</a>
               {outlet?.available && <a href={`https://www.ozon.ru/product/${outlet.id}/`} target="_blank" rel="noopener noreferrer">Купить на Ozon</a>}
             </nav>
           </div>
@@ -143,7 +146,7 @@ export default async function ProductPage(props: Props) {
       <section id="questions" className={styles.questions} aria-labelledby="questions-title">
         <div className={`container ${styles.questionsInner}`}>
           <div><h2 id="questions-title">{spray ? 'Вопросы о спрее' : 'Вопросы о шампуне'}</h2>
-            <a className={styles.ask} href={`mailto:${site.email}?subject=${encodeURIComponent(productTitle(p) + ' · ' + p.sku)}`}>Задать свой вопрос PUSHII</a>
+            <a className={styles.ask} href={supportUrl(p.sku)}>Задать вопрос в Telegram</a>
           </div>
           <div className={styles.answers}>{p.questions.map(({ question, answer }, index) =>
             <details key={question} open={index === 0}><summary>{question}</summary><p>{answer}</p></details>
@@ -172,11 +175,11 @@ export default async function ProductPage(props: Props) {
           </dl>
           <details open><summary>Полный состав</summary><p>{p.ingredients}</p></details>
           <details><summary>Как хранить</summary><p>Храните при температуре от +2 до +30 °C в защищённом от света и недоступном для детей месте. Дату окончания срока годности смотрите на флаконе.</p></details>
-          <details><summary>Как задать вопрос о флаконе</summary><p>Напишите <a href={`mailto:${site.email}?subject=${article}`}>команде PUSHII</a>. Укажите номер партии с упаковки и штрихкод {p.gtin}.</p></details>
+          <details><summary>Как задать вопрос о флаконе</summary><p><a href={supportUrl(p.sku)}>Напишите в Telegram</a> и расскажите, что случилось. Можно приложить фото флакона. Название средства мы уже увидим.</p></details>
         </section>
         <section className={styles.related}><h2>Ещё для {p.pet === 'cat' ? 'кошек' : 'собак'}</h2><ProductLinks items={related}/></section>
       </div>
     </main>
-    <footer className={styles.footer}><div className={`container ${styles.bar}`}><a href="/" aria-label="PUSHII — на главную"><Logo width={110}/></a><a href={`mailto:${site.email}`}>Написать PUSHII</a><a href="/privacy/">Конфиденциальность и cookie</a></div></footer>
+    <footer className={styles.footer}><div className={`container ${styles.bar}`}><a href="/" aria-label="PUSHII — на главную"><Logo width={110}/></a><a href={supportUrl(p.sku)}>Написать в Telegram</a><a href="/privacy/">Конфиденциальность и cookie</a></div></footer>
   </div>;
 }

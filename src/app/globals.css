@@ -77,3 +77,10 @@ p { text-wrap: pretty; }
 .privacy-page h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.15; margin-block: 32px 20px; }
 .privacy-page h2 { font-size: 26px; margin-block: 32px 14px; letter-spacing: 0; }
 .privacy-page p { margin-block: 14px; }
+
+a.telegram-link { display:inline-flex; align-items:center; justify-content:center; gap:9px; background:#096da7; color:white; padding:11px 18px; min-height:46px; border-radius:999px; font-size:15px; font-weight:850; line-height:1.2; text-decoration:none; white-space:nowrap; }
+a.telegram-link:hover { background:#075686; color:white; }
+@media(max-width: 540px) {
+  a.telegram-link { font-size:13px; padding:10px 12px; min-height:44px; gap:6px; }
+  a.telegram-link svg { width:17px; }
+}
