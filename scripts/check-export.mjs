@@ -148,3 +148,15 @@ for (const path of ['/journal/', ...entries.map(x => '/journal/' + x.name + '/')
   }
 }
 console.log('PASS: journal, product media, timer placement and internal links.');
+
+if (site.mode === 'production') {
+  const cover = await readFile('out/brand/og.jpg');
+  for (const page of [html, privacy]) {
+    const src = page.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+    assert.ok(src && page.includes(`<meta name="twitter:image" content="${src}"`));
+    const image = new URL(src);
+    assert.equal(image.origin, site.url);
+    assert.match(image.pathname, /^\/_next\/static\/media\/og\.[\w-]+\.jpg$/);
+    assert.ok(cover.equals(await readFile('out' + image.pathname)), 'Social preview must match the current cover');
+  }
+}

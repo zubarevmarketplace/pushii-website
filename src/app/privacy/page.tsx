@@ -1,3 +1,4 @@
+import cover from '../../../public/brand/og.jpg';
 import type { Metadata } from 'next';
 import { site } from '@/config/site';
 
@@ -5,8 +6,8 @@ const title = 'Конфиденциальность и cookie — PUSHII';
 const description = 'Как сайт PUSHII использует данные посетителей, Яндекс Метрику и cookie. Выбор аналитики и контакт для обращений.';
 export const metadata: Metadata = {
   title, description, alternates: { canonical: '/privacy/' },
-  openGraph: { title, description, url: '/privacy/', type: 'website', locale: 'ru_RU', siteName: site.name, images: [{ url: '/brand/og.jpg', width: 1200, height: 630 }] },
-  twitter: { card: 'summary_large_image', title, description, images: ['/brand/og.jpg'] },
+  openGraph: { title, description, url: '/privacy/', type: 'website', locale: 'ru_RU', siteName: site.name, images: [{ url: cover.src, width: cover.width, height: cover.height, type: 'image/jpeg' }] },
+  twitter: { card: 'summary_large_image', title, description, images: [cover.src] },
 };
 
 export default function Privacy() {

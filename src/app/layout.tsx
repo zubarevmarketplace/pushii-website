@@ -1,3 +1,4 @@
+import cover from '../../public/brand/og.jpg';
 import type { Metadata, Viewport } from 'next';
 import { isIndexable, site } from '@/config/site';
 import { Analytics } from '@/components/Analytics';
@@ -11,9 +12,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: site.title, description: site.description, siteName: site.name,
     type: 'website', locale: 'ru_RU',
-    ...(site.url ? { url: site.url, images: [{ url: '/brand/og.jpg', width: 1200, height: 630, alt: 'PUSHII — забота, которую видно. Шампуни для собак и кошек.' }] } : {}),
+    ...(site.url ? { url: site.url, images: [{ url: cover.src, width: cover.width, height: cover.height, type: 'image/jpeg', alt: 'PUSHII — восемь шампуней и спреев для собак и кошек.' }] } : {}),
   },
-  twitter: { card: 'summary_large_image', title: site.title, description: site.description, images: ['/brand/og.jpg'] },
+  twitter: { card: 'summary_large_image', title: site.title, description: site.description, images: [cover.src] },
   icons: { icon: [
     { url: '/favicon.ico?v=2', sizes: '16x16 32x32 48x48', type: 'image/x-icon' },
     { url: '/favicon-48.png?v=2', sizes: '48x48', type: 'image/png' },
